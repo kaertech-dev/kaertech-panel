@@ -1,0 +1,35 @@
+panel
+
+I commented the 4 first queries.
+
+issuesv1.0.0.0:
+reprint button, did not reprint the previous print.
+
+changes:
+access all in panel_coding not in smt_board_copy
+table header:
+id Customer Customer Code Model Model Code Piece Per Panel Schema Table Depanel Bartender Print Copy
+
+removed the inserting record in the smt_print_record.
+instead of recording in the smt_print_record, record it in the schema.table_panel using the query insert_panel_record
+if user select active product and model, the it will look up now in the panel_coding table and if the "Depanel header is based on in the depanel folder then print. if the depanel folder script change the "K1ENE61240001" ENE into its series, then the panel will not because it is the source of that code.
+
+transition:
+model_name -> Model
+product_name -> Customer
+
+change table:
+projectsdb.projects_copy -> projectsdb.projects
+
+panel_sn format
+like in the depanel reading for the scanned panel
+
+
+rework
+for dentalmonitoring only(special program):
+    rework button:
+        scan panel sn
+            -check if the panel sn is in the table
+        if scanned panel sn is not in the database:
+            - record the actual scanned serial and generate new panel sn with the new format of KR instead of K1 or K2 but the old scanned panel sn will record on its table and remarks of reworked, I added only the old_sn and remarks column header only on that table. to record the old scanned panel sn and remarks that it is reworked.
+        
